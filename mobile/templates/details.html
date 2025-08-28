@@ -1,0 +1,57 @@
+
+{% extends 'base.html'  %}
+{% block content %}
+{% load static %}
+
+ <div class="container">
+    <h1 class="mb-4 text-center">قائمة الهواتف</h1>
+    <div class="row d-flex justify-content-between">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    
+                    <form action="{% url 'invioce'  %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="phone_id" value="{{ phone_id }}">
+                        <div class="mb-4">
+                            <label class="form-label">ادخل اسمك الثلاثي</label>
+                            <input type="text" name="full_name" class="form-control">
+                        </div>
+                         <div class="mb-4">
+                            <label class="form-label">ادخل رقم الهاتف</label>
+                            <input type="text" name="phone" class="form-control">
+                        </div>
+                         <div class="mb-4">
+                            <label class="form-label">ادخل البريد الإليكتروني </label>
+                            <input type="text" name="email" class="form-control">
+                        </div>
+                         <div class="mb-4">
+                            <button class="btn btn-danger">مواصلة الشراء</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {%  for item in abc %}
+          <div class="col-12 col-md-6 col-lg-4 ">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="{% static item.image %}" class="card-img-top" style="height: 250px;object-fit: contain;">
+               <div class="card-body">
+                 <h5 class="card-title">{{ item.name }}</h5>
+                 <p class="text-muted">{{item.brand}}</p>
+                 <ul class="list-unstyled small">
+                   <li>السعة {{item.storage}}</li>
+                   <li>اللون {{item.color}}</li>
+                 </ul>
+                 <div class="card-footer bg-white d-flex justify-content-between ">
+                    <span class="fw-bold text-success ">{{item.price}} رس</span>
+                    
+                 </div>
+               </div>
+            </div>
+          </div>
+        {% endfor  %}
+    </div>
+ </div>
+
+{% endblock %}
